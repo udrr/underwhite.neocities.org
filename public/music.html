@@ -14,10 +14,16 @@
       --thumb: #1E2940;
       --track: #020514;
     }
-    
+         @font-face {
+        
+        font-family: jp;
+        src: url('https://file.garden/Z5tLc-9b0gezaMou/upload/fonts/thickPixels.otf');
+         }
     body {
       background: var(--track);
       color: white;
+      font-family: jp;
+      height: 90vh;
     }
     
   
@@ -27,7 +33,7 @@
         top: 25%; 
         left: 26%; 
         background: transparent; 
-        font-family: 'thickPixels';
+        font-family: a;
         border-radius: 10px;
         text-align: center;
         padding: 20px;
@@ -36,9 +42,14 @@
       
       h3 {
         color:#98f;
-        background: rgba(153, 136, 255, 0.1) ;
+        background: rgba(33, 26, 60, 1) ;
+        z-index: 10;
         width: calc(100% - 20px); margin: auto;
         font-size: 17px;
+        padding: 10px;
+        margin-bottom: 10px;
+        position: sticky;
+        top: 1px;
       }
       
       .inner iframe {
@@ -53,13 +64,8 @@
         border-radius: 4%;
         border: 1px dotted white;
       }
+    
       
-      @font-face {
-        
-        font-family: 'thickPixels';
-        src: url(https://underwhite.neocities.org/fonts/B612.ttf);
-        
-      }
       
       a {
             color: #98f;
@@ -188,7 +194,9 @@ color: pink;
 color: tomato;  
 }
 
-
+	#nov-26::marker {
+color: #67ff44;  
+}
 
 
 details > summary {
@@ -209,20 +217,30 @@ html {
 * {
   position: relative;
 }
-    </style>
-<style>
-.container {
-  display: flex;
-   max-height: 100%;
-}
-
-.container div {
+    .container div {
   margin: 10px;
   padding: 20px;
-  height: 430px;
+  height: 90vh;
   width: 50%;
   overflow: scroll;
 }
+.container {
+  display: flex;
+  flex-direction: row;
+   max-height: 100%;
+}
+/* mobile */
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 100%;
+  }
+  .container div {
+    width: 81vw;
+  }
+}
+
+
 
 audio {
   width: 100%;
@@ -244,10 +262,10 @@ audio::-webkit-media-controls-play-button {
 audio::-webkit-media-controls-current-time-display,
 audio::-webkit-media-controls-time-remaining-display {
   color: white;
-  font-family: sans-serif;
+  font-family: jp;
 }
 
-#sep-26 {
+#sep-26, #oct-26 {
   pointer-events: none;
   opacity: 0.5;
 }
@@ -258,15 +276,15 @@ audio::-webkit-media-controls-time-remaining-display {
       <div class="container">
   <div> <h3>MUSIC!</h3>
   <a href="/home" id="home">> back_</a><br><br>
-   <p>So yeah, I actually do music. i USED to do <a href="https://jummb.us">Jummbox</a> and <a href="//ultraabox.github.io">Ultrabox</a>, not that much anymore, I use <a href="https://choptop84.github.io/abyssbox-app">Abyssbox</a> and it's pretty cool,
-		 it's very simple and since <a href="//beepbox.co">Beepbox</a> won't let me change my layout from my school computer, and fl studio is so expensive
-		 and hard to learn (for me), i've resorted to Abyssbox and other Beepbox mods! i'm actually very good at this so here's my songs i shared! most of them are remixes (prob not)</p>
-         
-         <p>the most recent songs may be only <b>mp3</b> because either i do not want to share the link, or tinyurl and pastelink are broken at that time!</p>
+   <p>I actually do music!
+    <br>
+    I used to do <a href="https://jummb.us">Jummbox</a> and <a href="//ultraabox.github.io">Ultrabox</a>, not that much anymore. I use <a href="https://choptop84.github.io/abyssbox-app">Abyssbox</a> and it's pretty cool.<br>
+		 Since FL Studio is so expensive
+		 and hard to learn (for me), i've resorted to Abyssbox and other Beepbox mods! I'm actually very good at this so here's my songs I shared! <span style='opacity: 0.5'>((most of them are remixes (prob not)))</span></p>
 
-	  <p>and important to note, this is a hobby! that's why new songs are getting far more apart, it'll get better, i promise. <small>(Im working a song right now in fact! it'll come early Feb to Late Feb, although i do not know when i will release it.)</small></p>
+	  <p><b>Important to note</b>: this is a hobby! that's why new songs are getting far more apart, it'll get better, i promise.</p>
          
-         <p>i am now mainly inspired by camellia, a male japanese electronic composer (who is a furry, that's cool!) who has a unique style and mix-matches genres very nicely! (Check him out!)</p>
+         <p>I am now mainly inspired by Camellia, a male Japanese electronic composer (who is a furry, that's cool!) that has a unique style and mix-matches genres very nicely! (Check him out!)</p>
 			 
 			 <p>Anyways, have fun with my cool beeps!</p>
   
@@ -663,7 +681,22 @@ audio::-webkit-media-controls-time-remaining-display {
 		    <small style="font-size: 11px;">this is actually part of the pseustuff community album (no 9), but i wanted to reproduce it here</small></p>
             
 				 </details>	
+       </p>
 	  <p><details><summary id="sep-26" class="calender">september 2026<br></summary></p> </details>
+    <p><details><summary id="oct-26" class="calender">october 2026<br></summary></p> </details>
+      <p><details><summary id="nov-26" class="calender">november 2026<br></summary></p>
+				<h6>november-27-2026</h6>
+				 <small style="font-size: 6px;" class="tag">#mac #gah</small>
+	           <br>  <audio controls>
+  <source src="https://file.garden/Z5tLc-9b0gezaMou/upload/songs/Song%20That%20Might%20Play%20When%20You%20Trap%20Your%20Friend%20In%20A%20Mac.opus">
+  ur browser does not support the audio tag :(
+</audio>
+	  <br><h2><i><span style="color: rgb(71, 255, 151)">Song That Might Play When You Trap Your Friend In A Mac</span></i></h2><br>
+	  <p><a href="https://tinyurl.com/2dbjv2fw">linkity</a><br>
+		    <p>
+		    <small style="font-size: 11px;">exams have been kicking me recently, heres a song in the meantime!</small></p>
+            
+				 </details>	
 				</div>
 </div></div>
 </body>

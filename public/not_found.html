@@ -1,90 +1,240 @@
 <!DOCTYPE html>
-<html>
-<body>
-  <title>* Your lost? 404! 404!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu&display=swap" rel="stylesheet">
-<meta charset="UTF-8">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<html lang="en">
+<head>
+  <title>You're lost? 404! 404!</title>
+  </head>
 <style>
-  
-  body {
-    
-    background-color: black;
-    color: grey;
-    text-align: center;
-    margin: 0px;
-    font-family: "Gaegu", sans-serif;
-    font-style: normal;
+    :root {
+  --bg: #000;
+  --fg: #fff;
+  --border-width: 4px;
 }
-    
-.e { list-style-type: " "; }
-    .e::before { content: "| "; }
-    .e::after { content: " |"; }
-    
-  b { color: goldenrod; }
-  
-  h3 { font-size: 20px; line-height: 0px;}
-  
-  
-   h1 { font-size: 70px; color: gold; line-height: 0px; }
-  
-  
-  
-.inner { max-width: 600px; position: relative; top: 25%; left: 27%; background: black; border: 4px double white; border-radius: 10px;}
+html, body {
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+  overflow: hidden;
+}
 
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; 
+}
 
-a { text-decoration: none; color: red; }
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --border-width: 4px; --junior: #b95dff;
+        }
 
-a:hover { text-decoration: none; color: crimson; }
+ @font-face {
+     font-display:swap;
+     font-family:jf;
+     font-style:normal;
+     font-weight:400;
+     src: url(https://toby.fangamer.com/assets/fonts/JF-Dot-Shinonome-14-Regular.ttf) format("truetype")
+        }
 
-a:active { text-decoration: none; color: black; }
+           
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'jf', Courier, monospace;
+  display: flex;
+  letter-spacing: -0.1px;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.terminal-window {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  margin-top: -50px;
+  background: var(--bg);
+  border: var(--border-width) solid var(--fg);
+  box-shadow: 10px 10px 0px var(--fg);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: var(--border-width) solid var(--fg);
+  background: var(--bg);
+}
+#hed {
+  cursor:grab;
+}
+#hed:active {
+  cursor:grabbing;
+}
+.terminal-header.nobar {
+  margin-bottom: 10px;
+  border:none;
+  border-left: 2px solid var(--fg);border-right: 2px solid var(--fg);
+}
+
+.stripes {
+  flex-grow: 1;
+  height: 18px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--fg),
+    var(--fg) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+}
+
+.terminal-title {
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.terminal-body {
+  padding: 24px;
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1;
+  font-weight: normal;
+}
+#k {
+  background: #fff;
+  color: #000;
+  font-family:monospace;
+  position: fixed;
+  top: -2px;
+  left: 10px;
+  cursor: pointer;
+}
+h2 {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--fg),
+    var(--fg) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  padding: 10px;
+}
+the {
+  background: #000;
+  color:#fff;
+  padding: 9px 10px;
+}
+a {
+  color: white;
+  text-decoration: none;
+}
+a:hover {
+  color: yellow;
+  text-decoration: underline 0.7px wavy;
+}
+@keyframes simplePop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#popup {
+   animation: simplePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+   display: none;
+   position: absolute;
+}
+
+::selection {
+  /* The things i would do to make whatevrer this is work man */
+  background:#fff;
+  color:#000;
+}
 </style>
-<br>
-<div class="inner">
-<h1>REQUEST 404</h1>
-<h3><b>sorry bro, the page was <span style="color: red;">not</span> found at all.</b></h3>
-
-<p>the requested page either got deleted or does not exist. I looked hard into trying to find it, so it may not <b>exist</b> or something wrong with your browser.</p>
-<p>you being here is one of a lot of reasons:</p>
-1. you mistyped a link, check if there's a typo.
-<br>2. i gave you a link to a page that was broken or didn't exist.. <span style="color: goldenrod;">yet</span>.?
-<br>3. somebody else gave you a link to a page that was broken or no longer exists on my website, which was not edited in a year maybe, maybe..
-<br><br>
-
-
-<br>* <a href="/home">go back to the lauch page?</a>
-  <br> * <a href="javascript:history.back()">go back to where you were?</a>
-  <br> * <a href="/sitemap">or look at your sitemap again?</a>
-  <pre style="font-family: 'Gaegu', sans-serif;">
-        ,--,                      ,--, 
-      ,--.'|    ,----..         ,--.'| 
-   ,--,  | :   /   /   \     ,--,  | : 
-,---.'|  : '  /   .     : ,---.'|  : ' 
-;   : |  | ; .   /   ;.  \;   : |  | ; 
-|   | : _' |.   ;   /  ` ;|   | : _' | 
-:   : |.'  |;   |  ; \ ; |:   : |.'  | 
-|   ' '  ; :|   :  | ; | '|   ' '  ; : 
-\   \  .'. |.   |  ' ' ' :\   \  .'. | 
- `---`:  | ''   ;  \; /  | `---`:  | ' 
-      '  ; | \   \  ',  /       '  ; | 
-      |  : ;  ;   :    /        |  : ; 
-      '  ,/    \   \ .'         '  ,/  
-   '--'   `---`         '--'
-                          
-  </pre>
-
-<br><br>
-
-
+</head>
+<body>
+ 
+<p id="k">k</p>
+<div id="popup">
+  <div class="terminal-window">
+  <header class="terminal-header" >
+    <h1 class="terminal-title">oops! request 404-k</h1>
+    <div class="stripes" id="hed"></div>
+    <span>-</span>
+    <span>⯀</span>
+    <span>X</span>
+  </header>
+   
+  <main class="terminal-body">
+   <img src="https://file.garden/Z5tLc-9b0gezaMou/upload/archive/png/k.gif" draggable="false">
+<h2><the>The page wasn't found at all...</the></h2>
+<p>Hey! My pal <span style="color: var(--junior)">JrPelo</span> looked everywhere and couldn't find this page.</p>
+<p>You must've entered it wrong, went to a now-none-existing link, or you just wanted to find this error page.</p>
+<p>In that case, congrats to you for finding it. This is what you were looking for.</p>
+<p>Now, <i>choose a path</i>...</p>
+<div class="terminal-header nobar">
+    <div class="stripes"></div>
+    <h1 class="terminal-title"><a href="/home">Go back to the lauch page</a></h1>
+    <div class="stripes"></div>
+  </div>
+  <br>
+  <div class="terminal-header nobar">
+    <div class="stripes"></div>
+    <h1 class="terminal-title"><a href="/sitemap">Look at your sitemap again</a></h1>
+    <div class="stripes"></div>
+  </div>
+  <br>
+  <div class="terminal-header nobar">
+    <div class="stripes"></div>
+    <h1 class="terminal-title"><a href="javascript:history.back()">Go back to where you were</a></h1>
+    <div class="stripes"></div>
+  </div>
+  
+    </div>
+  </main>
 </div>
+</div>
+<script>
+  setTimeout(()=>{document.getElementById('popup').style.display = "block"},700);
+ const win = document.getElementById("popup");
+  const header = document.getElementById("hed");
+  let offsetX = 0, offsetY = 0, dragging = false;
 
+  header.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    const rect = win.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    header.setPointerCapture(e.pointerId);
+  });
 
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    win.style.left = `${e.clientX - offsetX}px`;
+    win.style.top = `${e.clientY - offsetY}px`;
+  });
 
-
-
-
+  window.addEventListener("pointerup", () => {
+    dragging = false;
+  });
+  k = document.getElementById('k');
+  
+  audiok = new Audio('https://file.garden/Z5tLc-9b0gezaMou/upload/archive/mp3/k.wav')
+  audiok.volume = 0.3
+  k.addEventListener("click", () => {
+  audiok.currentTime = 0;
+  audiok.play()
+  });
+</script>
 </body>
 </html>
-

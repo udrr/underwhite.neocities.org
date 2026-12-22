@@ -209,6 +209,51 @@ a:hover {
 </div>
 <script>
   setTimeout(()=>{document.getElementById('popup').style.display = "block"},700);
+  k = document.getElementById('k');
+  boom = new Audio('https://file.garden/Z5tLc-9b0gezaMou/upload/assets/kaboom.ogg')
+  audiok = new Audio('https://file.garden/Z5tLc-9b0gezaMou/upload/archive/mp3/k.wav')
+  audiok.volume = 0.3
+  k.addEventListener("click", () => {
+  audiok.currentTime = 0;
+  audiok.play()
+  });
+  kc=0;
+  const e = document.createElement('video'); // plosion
+e.src = "https://file.garden/Z5tLc-9b0gezaMou/upload/archive/png/explosion.webm";
+e.preload = "auto";
+e.playsInline = true;
+e.style.imageRendering = 'crisp-edges';
+e.style.imageRendering = 'pixelated';
+e.load();
+e.style.position = "absolute";
+e.style.pointerEvents = "none";
+e.style.width = "100px"; 
+e.style.height = "100px";
+e.onended = () => e.remove();
+k.onmousedown = () => {
+  kc += 1;
+   if (kc === 3) {
+    boom.play();
+    e.currentTime = 0.1;
+    k.appendChild(e);
+    e.play();
+    k.style.transition = "opacity 0.9s ease-in";
+    k.style.opacity = "0";
+    const u = () => {
+      e.style.left = `-40px`;
+      e.style.top = `-40px`;
+      if (!e.paused) {
+        requestAnimationFrame(u);
+      }
+    };
+    u();
+  }
+};
+
+
+
+
+
  const win = document.getElementById("popup");
   const header = document.getElementById("hed");
   let offsetX = 0, offsetY = 0, dragging = false;
@@ -230,14 +275,7 @@ a:hover {
   window.addEventListener("pointerup", () => {
     dragging = false;
   });
-  k = document.getElementById('k');
   
-  audiok = new Audio('https://file.garden/Z5tLc-9b0gezaMou/upload/archive/mp3/k.wav')
-  audiok.volume = 0.3
-  k.addEventListener("click", () => {
-  audiok.currentTime = 0;
-  audiok.play()
-  });
 </script>
 </body>
 </html>

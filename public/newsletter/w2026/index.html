@@ -93,7 +93,6 @@
   body {
        background: black;
        color: white;
-       touch-action: none;
        font-family: "8bitOperatorPlus-Regular";
       overflow-x: hidden;
       font-size: 16px;
@@ -1397,12 +1396,6 @@ wait = 5E3;
         this.stop_()
     };
     new Teabot;
-
-
-
-
-
-    addEventListener('touchmove', e=>e.preventDefault(),{ passive: false });
 
 
     const canvas = document.getElementById('espressoCanvas');

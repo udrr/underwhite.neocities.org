@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>​</title>
+    <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        #noise-canvas {
+          mix-blend-mode: overlay;
+          z-index: -2;
+          opacity: 0.05;
+          image-rendering: pixelated;
+          position: fixed; 
+          pointer-events: none;
+          width: 130%;
+          height: 150%;
+        }
+        #cav { 
+          z-index: -1;
+          image-rendering: pixelated;
+          position: fixed; 
+          opacity: 0.2;
+          pointer-events: none;
+          mix-blend-mode: overlay;
+          width: 150%;
+          height: 150%;
+        }
+        body { 
+          overflow: hidden;
+          background-color: #001;
+          color: #442a56; 
+          scale: 82%;
+          font-family: "Tiny5", jp; 
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0; 
+          display: flex; 
+          flex-direction: column; 
+          align-items: center; 
+          justify-content: center; 
+          height: 90vh; 
+        font-size: 10px;
+          }
+#status {
+  padding:10px;
+  letter-spacing: 1px;
+  color: #fff;
+  text-align: center;
+}
+        #passcode { 
+        background: #000; 
+        color: #fff;
+        border: 1px solid #fff; 
+        width: 100px;
+        padding: 9px;
+        height: 4px;
+        font-family: "Tiny5", jp;
+        font-size: 10px;
+        text-align: center; 
+        outline: none;
+        caret-shape: block; 
+        }
+        .but { 
+           background: #000;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 6px 0;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  text-align: center;
+          font-size: 10px;
+          font-family: "Tiny5", jp;
+          padding: 5px 15px; 
+          cursor: pointer; 
+          margin-top: 10px; 
+          }
+                  .mini-modal {
+  width: 130px;
+  padding: 10px;
+  background: #0d1117;
+  color: #59a4c9;
+  border: 1px solid #59a4c9;
+  font-size: 11px;
+  user-select: none;
+  outline: none;
+}
+.mini-modal::backdrop {
+  background: #59a4ef
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #59a4c9;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+#close-tuner {
+  background: none;
+  border: none;
+  color: #59a4c9;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 4px;
+}
+
+#close-tuner:hover {
+  color: #fff;
+}
+.oscilloscope-screen {
+  background: #050805;
+  border: 1px solid #59a4c9;
+  height: 40px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.bar-group {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 60px;
+  padding: 5px 10px;
+}
+
+.bar {
+  width: 24px;
+  background: #59a4ff;
+  transition: height 0.15s steps(2), background-color 0.2s steps(2);
+}
+
+.readout {
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tune-btn {
+  background: #121d12;
+  color: #59a4c9;
+  border: 1px solid #59a4c9;
+  padding: 6px 0;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  text-decoration: underline dotted green;
+  text-align: center;
+}
+
+.tune-btn:active {
+  background: #59a4c9;
+  color: #050805;
+}
+.tune-btn:hover {
+  background: #030303;
+  color: #59a4c9;
+}
+
+.mini-modal.solved {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.mini-modal.solved .bar {
+  background: #00e5ff;
+}
+.tune-btn:focus {
+  outline: none;
+}
+    </style>
+</head>
+<body>
+  <canvas id="noise-canvas"></canvas>
+  <canvas id="cav"></canvas>
+    <input type="text" id="passcode"></input>
+    <button class="but" onclick="checkCode()">OK</button>
+    <p id="status">...</p>
+<dialog id="arg-mini-puzzle" class="mini-modal">
+  <div class="modal-header">
+    <span class="device-id">MINIATURE.HTML</span>
+    <span id="close-tuner" aria-label="Close">×</span>
+  </div>
+
+  <div class="oscilloscope-screen" id="screen">
+    <div class="bar-group">
+      <div class="bar" id="bar-0" style="height: 20%;"></div>
+      <div class="bar" id="bar-1" style="height: 20%;"></div>
+      <div class="bar" id="bar-2" style="height: 20%;"></div>
+    </div>
+    <div class="readout" id="readout">HZ: 1-1-1</div>
+  </div>
+
+  <div class="controls">
+    <div class="tune-btn" data-index="0">C.1</div>
+    <div class="tune-btn" data-index="1">C.2</div>
+    <div class="tune-btn" data-index="2">C.3</div>
+  </div>
+</dialog>
+    <script>
+      
+       canvas = document.getElementById('noise-canvas');
+ ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+   width = canvas.width = window.innerWidth * 0.7;
+   height = canvas.height = window.innerHeight * 0.7;
+
+  function d() {
+     imageData = ctx.createImageData(width, height);
+   data = imageData.data; 
+  for (let i = 0; i < data.length; i += 4) {
+     noise = Math.floor(Math.random() * 2) * 255;
+    data[i] = noise * 0.6;     // red
+    data[i + 1] = noise * 0.7;       // green
+    data[i + 2] = noise * 0.5; // blue
+    data[i + 3] = 255;         // alpha
+  }
+  ctx.putImageData(imageData, 0, 0);
+  }
+
+  d();
+canvas.getContext('2d', { alpha: false })
+ ccanvas = document.getElementById('cav');
+ cctx = ccanvas.getContext('2d');
+cctx.imageSmoothingEnabled = false;
+   wwidth = ccanvas.width = window.innerWidth * 1.9;
+   hheight = ccanvas.height = window.innerHeight * 1.9;
+ spacing = 20;
+ radius = 1;
+
+cctx.fillStyle = 'red';
+array = [] 
+for (let x = spacing / 2; x < wwidth; x += spacing) {
+  for (let y = spacing / 2; y < hheight; y += spacing) {
+    cctx.beginPath();
+    spacing = Math.random() * (Math.random() * 24);
+    cctx.arc(x, y, radius, 0, Math.PI * 2);
+    cctx.fill();
+    array.push([x,y]) 
+  }
+}
+var frame = 0; 
+const func = () => {
+cctx.clearRect(0, 0, ccanvas.width, ccanvas.height);
+  array.forEach(itm => {
+    cctx.beginPath();
+    cctx.arc(itm[0], (itm[1] + ++frame / ccanvas.height / 2) % ccanvas.height, radius, 0, Math.PI * 2);
+    cctx.fill();
+  });
+  setTimeout(func, 90)
+};
+func();
+
+      answered = false;
+      close = false;
+      document.getElementById("passcode").addEventListener('input', a)
+        function checkCode() {
+            const code = document.getElementById("passcode").value.trim().toLowerCase();
+            popup = false
+            if (code === "") return;
+            if (code === "christmas eve" || code === "eve" || code.includes("christmas eve") || code.includes("eve") ) {
+              if (answered) return;
+              answered = true
+              a();
+               modal.showModal();
+            } else {
+                document.getElementById("status").innerText = "ACCESS DENIED. IT IS TOO SMALL TO SEE.";
+            }
+
+        }
+
+
+        function fail() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = 'sine';
+
+  const now = ctx.currentTime;
+  osc.frequency.setValueAtTime(120, now);
+  osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+  gain.gain.setValueAtTime(0.09, now);
+  gain.gain.exponentialRampToValueAtTime(0.01, now + 1);
+  osc.start(now);
+  osc.stop(now + 1.2);
+        }
+ function a() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = 'triangle';
+
+  const now = ctx.currentTime;
+  osc.frequency.setValueAtTime(920, now);
+  osc.frequency.exponentialRampToValueAtTime(200, now + 0.006);
+  gain.gain.setValueAtTime(0.09, now);
+  gain.gain.exponentialRampToValueAtTime(0.01, now + 1);
+  osc.start(now);
+  osc.stop(now + 0.01);
+}
+function ee() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = 'square';
+
+  const now = ctx.currentTime;
+  osc.frequency.setValueAtTime(920, now);
+  osc.frequency.exponentialRampToValueAtTime(200, now + 0.006);
+  gain.gain.setValueAtTime(0.09, now);
+  gain.gain.exponentialRampToValueAtTime(0.02, now + 1);
+  osc.start(now);
+  osc.stop(now + 0.06);
+}
+function f() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContext();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = 'sine';
+
+  const now = ctx.currentTime;
+  osc.frequency.setValueAtTime(920, now);
+  osc.frequency.exponentialRampToValueAtTime(600, now + 0.006);
+  gain.gain.setValueAtTime(0.09, now);
+  gain.gain.exponentialRampToValueAtTime(0.2, now + 1);
+  osc.start(now);
+  osc.stop(now + 0.16);
+}
+function closes() {
+  modal.close();
+  close=true;
+  document.getElementById("status").innerText = "CONNECTION CLOSED. IT IS TOO SMALL TO HEAR.";
+    fail();
+}
+const modal = document.getElementById('arg-mini-puzzle');
+const openBtn = document.getElementById('open-tuner');
+const closeBtn = document.getElementById('close-tuner');
+closeBtn.addEventListener('click', () => closes());
+const readout = document.getElementById('readout');
+const buttons = document.querySelectorAll('.tune-btn');
+const puzzleState = {
+  current: [1,1,1], 
+  target: [1, 2, 3],
+  maxLevel: 5,
+  isSolved: false
+};
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    ee()
+    if (puzzleState.isSolved) return;
+
+    const idx = parseInt(btn.dataset.index, 10);
+    
+    puzzleState.current[idx] = (puzzleState.current[idx] % puzzleState.maxLevel) + 1;
+    
+    uii();
+    sol();
+  });
+});
+
+function uii() {
+  puzzleState.current.forEach((val, idx) => {
+    const bar = document.getElementById(`bar-${idx}`);
+    bar.style.height = `${val * 20}%`;
+  });
+
+  if (!puzzleState.isSolved) {
+    readout.textContent = `HZ: ${puzzleState.current.join('-')}`;
+  }
+}
+console.log(localStorage.getItem('miniature'))
+function sol() {
+  const won = puzzleState.current.every((val, idx) => val === puzzleState.target[idx]);
+  
+  if (won) { 
+    puzzleState.isSolved = true;
+    f()
+    modal.classList.add('solved');
+    if (localStorage.getItem('miniature') === "complete") {
+    readout.innerHTML = `it is solved. <br>it is not ready yet but it is contributing`;
+  } else {
+   readout.innerHTML = `it is solved. <br>it is not ready yet but it is contributing to the end`;
+  }
+    if (localStorage.getItem('miniature') !== "complete") {
+  localStorage.setItem("miniature", "complete");
+}
+
+} }
+    </script>
+</body>
+</html>

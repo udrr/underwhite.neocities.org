@@ -9,20 +9,23 @@
     <style>
     body { 
     font-size: 17px;
-    }
+    } 
+    @font-face {
+        font-display: swap;
+    font-family: 'jp';
+    font-style: normal;
+    font-weight: 100;
+    src: url('https://file.garden/Z5tLc-9b0gezaMou/upload/fonts/thick-Pixels.otf') format('opentype');
+         }
     :root {
       --thumb: #1E2940;
       --track: #020514;
     }
-         @font-face {
         
-        font-family: jp;
-        src: url('https://file.garden/Z5tLc-9b0gezaMou/upload/fonts/thickPixels.otf');
-         }
     body {
       background: var(--track);
       color: white;
-      font-family: jp;
+      font-family: 'jp', sans-serif;
       height: 90vh;
     }
     
@@ -110,7 +113,6 @@ a:focus {
           
           color: cyan;
         background: rgba(0, 30, 255, 0.1) ;
-        font-weight: bold;
         border-radius: 5%;
         font-size: 17px;
           
@@ -120,7 +122,6 @@ a:focus {
 
 /* Calender months! */
 .calender { background: rgba(0,0,0, 0.3); width: calc(100% - 20px); margin: auto;}
-.calender::marker { font-weight: bold; }
 #dec-24::marker {
 color:slateblue; 
 }
@@ -196,6 +197,11 @@ color: tomato;
 
 	#nov-26::marker {
 color: #67ff44;  
+}
+
+
+	#dec-26::marker {
+color: #ffff44;  
 }
 
 
@@ -683,7 +689,7 @@ audio::-webkit-media-controls-time-remaining-display {
 				 </details>	
        </p>
 	  <p><details><summary id="sep-26" class="calender">september 2026<br></summary></p> </details>
-    <p><details><summary id="oct-26" class="calender">october 2026<br></summary></p> </details>
+    <p><details><summary id="oct-26" class="calender">october 2026<br></summary></p> </details></p>
       <p><details><summary id="nov-26" class="calender">november 2026<br></summary></p>
 				<h6>november-27-2026</h6>
 				 <small style="font-size: 6px;" class="tag">#mac #gah</small>
@@ -697,7 +703,20 @@ audio::-webkit-media-controls-time-remaining-display {
 		    <small style="font-size: 11px;">exams have been kicking me recently, heres a song in the meantime!</small></p>
             
 				 </details>	
-				</div>
+				</p>
+        <p><details><summary id="dec-26" class="calender">december 2026<br></summary></p>
+				<h6>december-25-2026</h6>
+				 <small style="font-size: 6px;" class="tag">#christma #adventpaperpilot</small>
+	           <br>  <audio controls>
+  <source src="https://file.garden/Z5tLc-9b0gezaMou/upload/songs/Advent.mp3">
+  ur browser does not support the audio tag :(
+</audio>
+	  <br><h2><i><span style="color: rgb(255, 100, 151)">Advent</span></i></h2><br>
+	  <p><a href="https://tinyurl.com/29rc8mve">linkity</a><br>
+		    <p>
+		    <small style="font-size: 11px;">happy yelormas</small></p>
+            
+				 </details>	
 </div></div>
 </body>
 </html>

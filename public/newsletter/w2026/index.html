@@ -544,7 +544,7 @@ rop:after {
   width: 600px;
   height: 160px;
   border-radius: 8px;
-  z-index: 1;
+  z-index: 1; 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -562,7 +562,9 @@ rop:after {
   width: 110px;
   height: auto;
   cursor: grab;
+  position: relative;
   margin-bottom: -60px;
+  touch-action: none; 
   border-radius: 4px;
 }
 
@@ -989,7 +991,7 @@ button:active {
     id="draggable-image" 
     src="https://file.garden/Z5tLc-9b0gezaMou/upload/assets/cakey.gif" 
     alt="cake"
-    draggable='true'
+    draggable='false'
   >
 </div>
 <p>Recently, which is literally when November started, I got allergies from the cold weather. I didn't even know I <i>had</i> an allergy to the cold.</p>
@@ -1144,6 +1146,7 @@ function check() {
   if (!index) return;
   if (index) arry.href="miniature.html"
 }
+/*
 const draggableImage = document.getElementById('draggable-image');
 const dropZone = document.getElementById('drop-zone');
 dragged = false;
@@ -1178,6 +1181,58 @@ dropZone.addEventListener('drop', (e) => {
     dropZone.appendChild(draggedElement); 
   }
 });
+draggableImage.addEventListener('touchmove', e=>e.preventDefault(),{ passive: false });
+*/
+  iamg = document.getElementById('draggable-image');
+   dropZone = document.getElementById('drop-zone');
+
+    let isDragging = false;
+    let startX, startY;
+    let currentX = 0, currentY = 0;
+
+    iamg.addEventListener('pointerdown', (e) => {
+       if (!h) return;
+      isDragging = true;
+      
+      iamg.setPointerCapture(e.pointerId);
+ if (!h) return;
+      startX = e.clientX - currentX;
+      startY = e.clientY - currentY; 
+    });
+
+    iamg.addEventListener('pointermove', (e) => {
+       if (!h) return;
+      if (!isDragging) return;
+
+      currentX = e.clientX - startX;
+      currentY = e.clientY - startY;
+      iamg.style.transform = `translate(${currentX}px, ${currentY}px)`;
+    });
+
+    iamg.addEventListener('pointerup', (e) => {
+       if (!h) return;
+      if (!isDragging) return;
+      isDragging = false;
+      iamg.releasePointerCapture(e.pointerId);
+
+      const targetZone = getDropZoneUnderPointer(e.clientX, e.clientY);
+
+      if (targetZone) {
+        iamg.style.transform = 'none';
+        currentX = 0;
+        currentY = 0;
+        cb();
+        targetZone.appendChild(iamg); 
+      } else {
+        iamg.style.transform = 'none';
+        currentX = 0;
+        currentY = 0;
+      }
+    });
+    function getDropZoneUnderPointer(x, y) {
+      const elementsUnderneath = document.elementsFromPoint(x, y);
+      return elementsUnderneath.find(el => el.id === 'drop-zone');
+    }
 function toggler() {
   const s = document.querySelector('.sparkle');
  s.classList.toggle('inactive');
@@ -1404,7 +1459,7 @@ wait = 5E3;
 
 
 
-    draggableImage.addEventListener('touchmove', e=>e.preventDefault(),{ passive: false });
+    
 
 
     const canvas = document.getElementById('espressoCanvas');
